@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buildly Studio — Online Code Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">B</div>
+        <span>Buildly <b>Studio</b></span>
+      </div>
+
+      <div class="top-menu">
+        <button id="fileMenu">File</button>
+        <button id="editMenu">Edit</button>
+        <button id="viewMenu">View</button>
+        <button id="helpMenu">Help</button>
+      </div>
+
+      <div class="top-center">
+        <span class="project-title">my-first-project</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeBtn" title="Theme">☼</button>
+        <button id="saveBtn" title="Save">▣</button>
+        <button id="downloadBtn" class="download-btn">↓ Export</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-layout">
+
+      <!-- ACTIVITY BAR -->
+      <aside class="activity-bar">
+        <button class="activity active" title="Explorer">▤</button>
+        <button class="activity" id="searchActivity" title="Search">⌕</button>
+        <button class="activity" id="runActivity" title="Run">▷</button>
+        <div class="activity-spacer"></div>
+        <button class="activity" id="settingsActivity" title="Settings">⚙</button>
+      </aside>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">
+          <span>EXPLORER</span>
+          <button id="collapseSidebar" title="Yopish">−</button>
+        </div>
+
+        <div class="project-folder">
+          <span>⌄</span>
+          <b>MY-FIRST-PROJECT</b>
+          <div class="folder-actions">
+            <button id="newFileBtn" title="New file">＋</button>
+          </div>
+        </div>
+
+        <div class="file-list" id="fileList">
+          <button class="file-item active" data-file="index.html">
+            <span class="file-icon html-icon">5</span>
+            index.html
+          </button>
+          <button class="file-item" data-file="style.css">
+            <span class="file-icon css-icon">#</span>
+            style.css
+          </button>
+          <button class="file-item" data-file="app.js">
+            <span class="file-icon js-icon">JS</span>
+            app.js
+          </button>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div>OUTLINE</div>
+          <div>TIMELINE</div>
+        </div>
+      </aside>
+
+      <!-- EDITOR AREA -->
+      <main class="editor-main">
+
+        <div class="tabs-bar">
+          <div class="editor-tabs" id="editorTabs">
+            <button class="editor-tab active" data-file="index.html">
+              <span class="file-icon html-icon">5</span>
+              index.html
+              <span class="tab-close">×</span>
+            </button>
+            <button class="editor-tab" data-file="style.css">
+              <span class="file-icon css-icon">#</span>
+              style.css
+              <span class="tab-close">×</span>
+            </button>
+            <button class="editor-tab" data-file="app.js">
+              <span class="file-icon js-icon">JS</span>
+              app.js
+              <span class="tab-close">×</span>
+            </button>
+          </div>
+
+          <div class="tab-tools">
+            <button id="togglePreview" title="Preview">◫</button>
+            <button id="runBtn" class="run-btn">▷ Run</button>
+          </div>
+        </div>
+
+        <div class="breadcrumb" id="breadcrumb">
+          <span>MY-FIRST-PROJECT</span>
+          <span>›</span>
+          <span>index.html</span>
+        </div>
+
+        <div class="editor-container">
+          <div id="monacoEditor"></div>
+          <textarea id="fallbackEditor" spellcheck="false"
+            aria-label="Code editor" placeholder="Kod yozishni boshlang..."></textarea>
+          <div id="loadingEditor">Editor yuklanmoqda...</div>
+        </div>
+
+        <div class="editor-bottom">
+          <span id="editorStatus">Ready</span>
+          <span id="cursorPosition">Ln 1, Col 1</span>
+          <span id="languageStatus">HTML</span>
+          <span>UTF-8</span>
+          <span>Spaces: 2</span>
+        </div>
+      </main>
+
+      <!-- PREVIEW PANEL -->
+      <section class="preview-panel" id="previewPanel">
+        <div class="preview-top">
+          <div class="preview-title">
+            <span class="live-dot"></span>
+            LIVE PREVIEW
+          </div>
+
+          <div class="preview-actions">
+            <button id="refreshBtn" title="Refresh">↻</button>
+            <button id="openPreviewBtn" title="Open preview">↗</button>
+            <button id="closePreviewBtn" title="Close preview">×</button>
+          </div>
+        </div>
+
+        <div class="preview-address">
+          <span>◉</span>
+          <span>localhost:5500</span>
+          <span class="preview-live">LIVE</span>
+        </div>
+
+        <iframe id="previewFrame"
+          title="Live website preview"
+          sandbox="allow-scripts allow-forms">
+        </iframe>
+      </section>
+    </div>
+
+    <!-- STATUS BAR -->
+    <footer class="statusbar">
+      <div>
+        <span>⑂ main</span>
+        <span>✓ 0 errors</span>
+        <span>⚠ 0 warnings</span>
+      </div>
+      <div>
+        <span>Buildly Studio</span>
+        <span id="saveStatus">All changes saved</span>
+      </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SEARCH MODAL -->
+    <div class="modal-overlay" id="searchModal">
+      <div class="modal">
+        <div class="modal-heading">
+          <h3>Search files</h3>
+          <button class="modal-close" data-close="searchModal">×</button>
+        </div>
+        <input id="searchInput" placeholder="Fayl nomini qidirish...">
+        <div id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- NEW FILE MODAL -->
+    <div class="modal-overlay" id="newFileModal">
+      <div class="modal">
+        <div class="modal-heading">
+          <h3>New file</h3>
+          <button class="modal-close" data-close="newFileModal">×</button>
+        </div>
+        <input id="newFileName" placeholder="Masalan: about.html">
+        <button class="modal-primary" id="createFileBtn">Create file</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="settingsModal">
+      <div class="modal">
+        <div class="modal-heading">
+          <h3>Settings</h3>
+          <button class="modal-close" data-close="settingsModal">×</button>
+        </div>
+        <label class="setting-row">
+          <span>Live Preview</span>
+          <input type="checkbox" id="livePreviewToggle" checked>
+        </label>
+        <label class="setting-row">
+          <span>Automatic save</span>
+          <input type="checkbox" id="autoSaveToggle" checked>
+        </label>
+        <label class="setting-row">
+          <span>Font size</span>
+          <select id="fontSize">
+            <option value="12">12px</option>
+            <option value="13">13px</option>
+            <option value="14" selected>14px</option>
+            <option value="16">16px</option>
+            <option value="18">18px</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Monaco Editor CDN -->
+  <script>
+    window.MonacoEnvironment = {
+      getWorkerUrl: function() {
+        const code = `
+          self.MonacoEnvironment = {
+            baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'
+          };
+          importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');
+        `;
+        return URL.createObjectURL(
+          new Blob([code], {type: 'text/javascript'})
+        );
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
